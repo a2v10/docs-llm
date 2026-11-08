@@ -21,3 +21,12 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: /
+          # Replaces the action's defaults, so the first three lines must stay.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            CLAUDE.md
+            CONVENTIONS.md
+            DISCREPANCIES.md
+            SKILL-SYNC.md
