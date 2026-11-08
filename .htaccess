@@ -1,1 +1,12 @@
 DirectoryIndex llms.txt
+
+# Working files: excluded from deploy, older copies remain on the host.
+<FilesMatch "^(CLAUDE|CONVENTIONS|DISCREPANCIES|SKILL-SYNC)\.md$|^\.ftp-deploy-sync-state\.json$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
