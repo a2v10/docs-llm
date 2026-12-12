@@ -4,7 +4,7 @@
 
 ## Overview
 
-Every subdirectory that represents an endpoint in an A2v10 application must contain a `model.json` file. This file describes all operations available at that URL: which views to render, which stored procedures to call, which dialogs and commands are reachable, and how files are handled.
+Every subdirectory that represents a classic endpoint in an A2v10 application must contain a `model.json` file. (On .NET Core an endpoint may instead be described by `metadata.json`, see [Metadata Overview](https://docs-llm.a2v10.com/meta/overview.md).) This file describes all operations available at that URL: which views to render, which stored procedures to call, which dialogs and commands are reachable, and how files are handled.
 
 An endpoint maps to a single domain entity. When a user navigates to `/agent/`, the platform reads `/agent/model.json` to determine what is allowed and how to respond. Nothing outside that file can be invoked for that endpoint.
 
@@ -34,7 +34,7 @@ Property names within each child object become operation names. For example, an 
 |----------|------|---------|-------------|
 | `source` | string | `"Default"` | Connection string name from the application configuration |
 | `schema` | string | `"dbo"` | SQL schema used for stored procedure calls |
-| `model` | string | — | Base model name, inherited by child sections unless overridden |
+| `model` | string | — | Base model name, inherited by child sections unless overridden. `"$meta"` (.NET Core) — data from the `metadata.json` of this folder, only the named view or template is taken from a file, see [Forms and Custom Screens](https://docs-llm.a2v10.com/meta/forms.md) |
 | `requireBase` | boolean | `false` | .NET Core only. Every call must carry `base` — the owner's endpoint URL; its roles are checked first. Used for attachments, see [Blobs](https://docs-llm.a2v10.com/model/blobs.md) |
 | `actions` | object | — | Named page actions — each renders a view and loads a model |
 | `dialogs` | object | — | Named modal dialogs |

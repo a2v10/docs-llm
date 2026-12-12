@@ -2,6 +2,7 @@
 
 > A2v10 is a full-stack platform for building business applications on SQL Server, ASP.NET Core, and Vue.js.
 > Developers describe data (SQL), model (model.json), and UI (XAML) — the platform builds the application.
+> On .NET Core an endpoint can instead be described by one metadata.json, from which the platform builds all of it.
 
 - [SQL](https://docs-llm.a2v10.com/sql.md): Naming, markers, stored procedures, the TVP+MERGE save pattern, tree and grouping models
 - [XAML (UI Markup)](https://docs-llm.a2v10.com/xaml.md): Server-compiled Vue.js views — Page/Dialog roots, binding, controls, layouts, text elements
@@ -9,4 +10,5 @@
 - [Xaml Reports](https://docs-llm.a2v10.com/report.md): Printed forms built by the platform from a template — elements, expressions, the Excel workbook variant, viewing and printing
 - [Client Template](https://docs-llm.a2v10.com/template.md): Client-side JavaScript that defines model behavior — defaults, computed properties, validators, events, commands, delegates
 - [Client API](https://docs-llm.a2v10.com/client.md): The client object model — `$`-prefixed members on objects, arrays, and trees, the controller, and std:utils
+- [Metadata](https://docs-llm.a2v10.com/meta.md): Endpoints described by one metadata.json (.NET Core) — kinds, documents and posting, journals and ledger, reports, rules, forms, permissions, deploy with the a2 tool
 - [Application Configuration](https://docs-llm.a2v10.com/app.md): Application-wide files — menu.json navigation, special folders

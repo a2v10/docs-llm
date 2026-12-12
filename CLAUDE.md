@@ -103,12 +103,31 @@ report/               ← DONE (Xaml printed forms, Core only; source html/repor
   images.md           ← DONE (Image/QrCode/Barcode, watermark, bytes vs file name, SVG)
   workbook.md         ← DONE (Workbook/Cell/Range/Row/Column/PageFooter, Excel conversion)
   view.md             ← DONE (PdfReportViewer on a form + BindCmd Report Print/Export)
+meta/                 ← DONE (metadata.json endpoints, Core only; source html/meta/)
+  overview.md         ← DONE (index + kinds: kinds table, file as a difference, traits,
+                              aliases, packages, choosing a kind)
+  catalog.md          ← DONE (catalog + enum/state/autonum + profile)
+  document.md         ← DONE (document + details + basedon)
+  posting.md          ← DONE (post + journal + ledger/accplan)
+  report.md           ← DONE (report types incl. ledger reports, entries/drilldown)
+  fields.md           ← DONE (domains, field keys, initialValues, presentation)
+  rules.md            ← DONE (required/when/inherit/vat/properties/lookup)
+  forms.md            ← DONE (forms + materialize, "model": "$meta")
+  permissions.md      ← DONE (roles, grants, useGrants, menu roles)
+  deploy.md           ← DONE (a2 CLI, validate stages, three scripts, deploy rules)
+  example.md          ← DONE (warehouse application)
 ```
 
 The 27 source pages of `html/report/` are folded into these seven: the element enums
 (`report/enums.html`) are placed where they are used — `DataType` in `report/bind.md`,
 `TableStyle` in `report/table.md`, `BarcodeType` in `report/images.md` — and `Length` /
 `Thickness` live in `report/elements.md`.
+
+The 20 source pages of `html/meta/` are folded into eleven. `meta/llm.html` (how a person works
+with Claude Code) is skipped — it is about the tooling, not the platform; its one platform fact
+(`description`/`synonyms`/`triggers` are not read by the platform) is in `meta/overview.md`. The
+help defers the exact format of every key to the `a2v10meta` skill norm on GitHub; each meta page
+links the matching norm file in Hints.
 
 No stub files remain. `sql/overview.md` was deleted rather than written: its promised scope
 (schemas, standard columns, DDL idempotence) has no source in the help, and the one part that
@@ -158,6 +177,7 @@ subfolders included, `index.html` excluded. Ours: our `.md` files drawn from tha
 | `xaml/enums/` | 22 | 0 | — |
 | `xaml/simple/` | 12 | 0 | — |
 | `xaml/diagram/` | 3 | 0 | — |
+| `meta/` | 20 | 11 | `meta/` (folded; `llm.html` skipped) |
 
 Folding several help pages into one doc is the norm here, not an exception.
 
@@ -204,7 +224,7 @@ Ordered by leverage. Cross-references must be full absolute URLs (see CONVENTION
 Closed: SQL stubs (`sql/procedures.md` written, `sql/overview.md` deleted — note that `.Fetch`
 is **not** a platform procedure suffix; the help knows only `.Index`, `.Load`, `.Metadata`,
 `.Update`, `.Delete`, `.Expand` — `.Delete` added on 2026-11-05, called by `DbRemove`). All `models/` source pages (`blob` → `sql/blob.md`,
-`rowversion` → `sql/rowversion.md`). The `report/` section.
+`rowversion` → `sql/rowversion.md`). The `report/` section. The `meta/` section (2026-12-12).
 
 ## Authoring Rules (summary — full rules in CONVENTIONS.md)
 
@@ -231,9 +251,9 @@ Rules:
 - English only
 - Omit sections that have nothing to say — never leave `TODO` placeholders
 
-The root `llms.txt` is a flat, one-level index with seven entries — SQL, XAML, MODEL, REPORT,
-TEMPLATE, CLIENT, APP — each pointing to a section index page (`sql.md`, `xaml.md`, `model.md`,
-`report.md`, `template.md`, `client.md`, `app.md`). Those section pages hold the per-file
+The root `llms.txt` is a flat, one-level index with eight entries — SQL, XAML, MODEL, REPORT,
+TEMPLATE, CLIENT, META, APP — each pointing to a section index page (`sql.md`, `xaml.md`, `model.md`,
+`report.md`, `template.md`, `client.md`, `meta.md`, `app.md`). Those section pages hold the per-file
 one-liners. Every new file needs its one-liner added to the matching section page, not to
 `llms.txt`.
 
@@ -256,6 +276,7 @@ When writing new documentation, draw from the original A2v10 HTML help:
 - **sql/** — SQL conventions and markers (needed for the TODO stubs)
 - **xaml/** — XAML controls (already documented)
 - **report/** — Xaml printed forms (already documented)
+- **meta/** — metadata.json endpoints (already documented)
 - **whatsnew/** — release notes; the fastest way to find what the help gained since last time
 
 Fetch files with WebFetch using the raw GitHub URL + path.
