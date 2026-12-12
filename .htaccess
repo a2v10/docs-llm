@@ -1,5 +1,9 @@
 DirectoryIndex llms.txt
 
+# Docs are read by LLM fetch tools: serve them as UTF-8 text, not application/octet-stream.
+AddType text/plain .md
+AddCharset utf-8 .md .txt
+
 # Working files: excluded from deploy, older copies remain on the host.
 <FilesMatch "^(CLAUDE|CONVENTIONS|DISCREPANCIES|SKILL-SYNC)\.md$|^\.ftp-deploy-sync-state\.json$">
   <IfModule mod_authz_core.c>

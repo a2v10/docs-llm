@@ -210,7 +210,7 @@ automatically from `canExec`; never set `Disabled` yourself». Реальные 
 in production builds». В A2v10 нет шага сборки вообще. `app/actions.html`: `.d.ts` для
 **динамической** проверки типов.
 
-### B7. `menu.json`: `url` против `endpoint` — открыто, 2026-12-12
+### B7. `menu.json`: `url` против `endpoint` — ЗАКРЫТО 2026-12-12
 
 `app/menu.md` описывает лист меню ключом `url`, ключа `roles` в нём нет. Справка
 `meta/permissions.html` пишет пункт меню как `"endpoint": "/admin/user"` и раздел первого уровня
@@ -227,8 +227,10 @@ in production builds». В A2v10 нет шага сборки вообще. `app
 нашей доке модель напишет `url` и получит ошибку схемы. Список иконок в `app/menu.md` обновлён
 2026-12-12 — по-видимому, по новой схеме, а ключи остались от старой.
 
-Решить: одна страница на `Assets2026` или два варианта по пакету assets; дописать ли
-`roles` / `row` / `col` (их в справке нет, кроме `roles` в `meta/permissions.html`).
+Решено Александром 2026-12-12: `url` убран, остаётся только `endpoint` — `app/menu.md`
+переписан (таблица, все примеры, Notes). Варианта для старого `Assets` нет.
+Не решено: `roles` / `row` / `col` в `app/menu.md` не добавлены (в справке есть только `roles`,
+в `meta/permissions.html`).
 
 ## C. docs-llm против скилла `a2v10`
 
