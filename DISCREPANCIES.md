@@ -210,6 +210,26 @@ automatically from `canExec`; never set `Disabled` yourself». Реальные 
 in production builds». В A2v10 нет шага сборки вообще. `app/actions.html`: `.d.ts` для
 **динамической** проверки типов.
 
+### B7. `menu.json`: `url` против `endpoint` — открыто, 2026-12-12
+
+`app/menu.md` описывает лист меню ключом `url`, ключа `roles` в нём нет. Справка
+`meta/permissions.html` пишет пункт меню как `"endpoint": "/admin/user"` и раздел первого уровня
+с `"roles": [...]`; у нас это перенесено в `meta/permissions.md`. Своей страницы про `menu.json`
+в справке нет — откуда взят `app/menu.md` (2026-06-08), по справке не установить.
+
+Код (только для разрешения спора, в `.md` не переносится): две схемы.
+- `A2v10.App.Assets/Application/@schemas/menu-json-schema.json` — `url`.
+- `A2v10.App.Assets2026/Application/@schemas/menu-json-schema.json` — `endpoint` (лист;
+  «не адрес страницы: действие и id добавляет меню»), `roles` (первый уровень, под
+  `useGrants`), `row`/`col` (второй уровень, корневой `columns`), `additionalProperties: false`.
+
+Приложение на метаданных берёт `@schemas` из `Assets2026` (`meta/overview.md`), то есть по
+нашей доке модель напишет `url` и получит ошибку схемы. Список иконок в `app/menu.md` обновлён
+2026-12-12 — по-видимому, по новой схеме, а ключи остались от старой.
+
+Решить: одна страница на `Assets2026` или два варианта по пакету assets; дописать ли
+`roles` / `row` / `col` (их в справке нет, кроме `roles` в `meta/permissions.html`).
+
 ## C. docs-llm против скилла `a2v10`
 
 Ни одна сторона не эталон. Похоже на разрыв NET48 ↔ Core.

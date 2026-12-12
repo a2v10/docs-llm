@@ -115,7 +115,7 @@ The command does not edit `model.json` — it returns a fragment that you merge 
 }
 ```
 
-`"model": "$meta"` means "data from the metadata layer of this folder". It is a fourth value of the [`model`](https://docs-llm.a2v10.com/model/overview.md) key next to the empty string, a procedure model name and `$sql:`, and it is inherited from the root to the action as always.
+`"model": "$meta"` means "data from the metadata layer of this folder". It is a value of the [`model`](https://docs-llm.a2v10.com/model/overview.md) key and is inherited from the root to the action as always.
 
 ## Example
 

@@ -126,6 +126,7 @@ The whole application this file comes from: [Example: Warehouse](https://docs-ll
 
 ## Notes
 
+- Unrelated to the `.Metadata` procedure and the `!Metadata` marker of the classic save pattern, see [Update Model (TVP + MERGE)](https://docs-llm.a2v10.com/sql/update-model.md): the author of a metadata endpoint writes neither.
 - An unknown key is skipped silently: the endpoint works, and the rule written there simply does not exist. A page that opens does not prove the description is right. Check with `$schema` in every file and with `a2 meta validate <endpoint>`, see [Metadata Deployment](https://docs-llm.a2v10.com/meta/deploy.md).
 - The `@schemas` folder is put into the project by the `A2v10.App.Assets2026` package at build time; these files are not written by hand.
 - A page URL is full — `/catalog/item/index/0`. The short form, the endpoint alone (`/catalog/item`), is written only in [menu.json](https://docs-llm.a2v10.com/app/menu.md).
