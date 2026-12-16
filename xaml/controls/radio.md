@@ -16,6 +16,7 @@ It inherits from `CheckBoxBase → ValuedControl → Control → UIElement → U
 
 - The options come from data or there are many of them — use [ComboBox](https://docs-llm.a2v10.com/xaml/controls/combobox.md) instead.
 - The value is a yes/no flag — use [CheckBox](https://docs-llm.a2v10.com/xaml/controls/checkbox.md) instead.
+- A strip of segments in a filter row or a view switch (.NET Core, Tabbed layout) — use [RadioGroup](https://docs-llm.a2v10.com/xaml/controls/radiogroup.md) instead.
 - The choice switches blocks of the page rather than storing a field — use [TabBar](https://docs-llm.a2v10.com/xaml/layouts/tabbar.md) with [Switch](https://docs-llm.a2v10.com/xaml/switch.md) instead.
 
 ## Syntax

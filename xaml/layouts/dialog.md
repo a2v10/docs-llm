@@ -14,7 +14,7 @@ A dialog has a title bar, a content area, and a button panel (`Buttons`). The `S
 
 ```xml
 <Dialog
-    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
     Title="Edit Document"
     Size="Medium">
 
@@ -79,7 +79,7 @@ A dialog has a title bar, a content area, and a button panel (`Buttons`). The `S
 
 ```xml
 <!-- Standard edit dialog -->
-<Dialog xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+<Dialog xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
         Title="Edit Customer"
         Size="Medium">
 
@@ -102,7 +102,7 @@ A dialog has a title bar, a content area, and a button panel (`Buttons`). The `S
 
 ```xml
 <!-- View-only dialog (no save) -->
-<Dialog xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+<Dialog xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
         Title="Document Details"
         Size="Large">
 
@@ -119,7 +119,7 @@ A dialog has a title bar, a content area, and a button panel (`Buttons`). The `S
 
 ```xml
 <!-- Side panel dialog -->
-<Dialog xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+<Dialog xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
         Title="Filters"
         Placement="SideBarRight"
         Width="320px">

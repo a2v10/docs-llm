@@ -29,7 +29,7 @@ It inherits from `ValuedControl → Control → UIElement → UIElementBase`.
 |----------|------|-------------|
 | `Align` | TextAlign | Text alignment |
 | `Placement` | DropDownPlacement | Where the selector drops: `BottomLeft` (default), `BottomRight`, `TopLeft`, `TopRight` — the first word is the direction, the second the anchored edge |
-| `Style` | PeriodPickerStyle | `Default` — an ordinary selector, `Hyperlink` — displayed as a hyperlink |
+| `Style` | PeriodPickerStyle | `Default` — an ordinary selector, `Hyperlink` — displayed as a hyperlink, `Chip` — a filter button of a [CollectionView](https://docs-llm.a2v10.com/xaml/collection-view.md) (.NET Core and the Tabbed layout only) |
 | `Display` | DisplayMode | What the selector's caption shows: `Date` (default) — only the dates, `Name` — the name of the period, `NameDate` — both |
 | `ShowAllData` | Boolean | Whether to offer the "all time" menu item |
 | `Size` | ControlSize | Element size. Currently supported for the `Hyperlink` style only: `Default` or `Large`; the other `ControlSize` values are not supported |
@@ -58,3 +58,4 @@ See [Base Classes](https://docs-llm.a2v10.com/xaml/base-classes.md) for the prop
 - `Display` chooses between the period's name and its dates in the caption; `NameDate` is the one that shows both.
 - `ShowAllData` adds an "all time" option; without it the user must always pick a bounded range.
 - `Size` is ignored outside the `Hyperlink` style.
+- `Style="Chip"` — the empty period is "All time"; the button is highlighted when another period is chosen.

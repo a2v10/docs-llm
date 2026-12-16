@@ -12,7 +12,7 @@ A page typically contains a `Toolbar` (action buttons at the top), a `Taskpad` (
 
 ```xml
 <Page
-    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
     Title="Documents">
   <Page.Toolbar>
     <Toolbar> ... </Toolbar>
@@ -33,7 +33,7 @@ A page typically contains a `Toolbar` (action buttons at the top), a `Taskpad` (
 | `Title` | String | Page title displayed in the browser tab and breadcrumb. Supports `Bind`. |
 | `Toolbar` | UIElementBase | Top toolbar — typically a `Toolbar` element. |
 | `Taskpad` | UIElementBase | Side task panel — typically a `Taskpad` element. |
-| `CollectionView` | CollectionView | Server-side collection management (sorting, filtering, paging) attached at page level. |
+| `CollectionView` | [CollectionView](https://docs-llm.a2v10.com/xaml/collection-view.md) | Server-side collection management (sorting, filtering, paging) attached at page level. |
 | `Pager` | Pager | Pagination control attached at page level, works with `CollectionView`. |
 | `Background` | BackgroundStyle | Page background color: `LightGray`, `WhiteSmoke`, `White`, `LightYellow` |
 
@@ -49,7 +49,7 @@ See [Base Classes](https://docs-llm.a2v10.com/xaml/base-classes.md) for inherite
 
 ```xml
 <Page
-    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
     Title="{Bind @@Page.Title}">
 
   <Page.Toolbar>
@@ -78,28 +78,26 @@ See [Base Classes](https://docs-llm.a2v10.com/xaml/base-classes.md) for inherite
 ### Page with Pager and CollectionView
 
 ```xml
-<Page xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+<Page xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
       Title="Customers">
 
   <Page.CollectionView>
-    <CollectionView RunAt="Server" Filter="Client">
-      <CollectionView.SortDescriptions>
-        <SortDescription Property="Name" />
-      </CollectionView.SortDescriptions>
-    </CollectionView>
+    <CollectionView ItemsSource="{Bind Customers}" RunAt="ServerUrl" Filter="Fragment" />
   </Page.CollectionView>
 
   <Page.Pager>
-    <Pager />
+    <Pager Source="{Bind Parent.Pager}" />
   </Page.Pager>
 
   <Page.Toolbar>
     <Toolbar>
       <Button Content="Create" Command="{BindCmd Dialog, Action=New}" Icon="Plus" Style="Primary" />
+      <ToolbarAligner />
+      <SearchBox Value="{Bind Parent.Filter.Fragment}" />
     </Toolbar>
   </Page.Toolbar>
 
-  <DataGrid ItemsSource="{Bind Customers}" Sort="True" Hover="True">
+  <DataGrid ItemsSource="{Bind Parent.ItemsSource}" Sort="True" Hover="True">
     <DataGridColumn Header="Name" Content="{Bind Name}" />
     <DataGridColumn Header="Phone" Content="{Bind Phone}" Width="140px" />
   </DataGrid>

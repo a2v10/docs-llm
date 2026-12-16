@@ -37,7 +37,7 @@ The list can be populated three ways:
 | `DisplayProperty` | String | Property name to display when binding objects. |
 | `ShowValue` | Boolean | Display the value field instead of content in the list. |
 | `Align` | TextAlign | Text alignment: `Left`, `Right`, `Center` |
-| `Style` | ComboBoxStyle | `Default` (standard dropdown) or `Hyperlink` (link-styled) |
+| `Style` | ComboBoxStyle | `Default` (standard dropdown), `Hyperlink` (link-styled), or `Chip` — a filter button of a [CollectionView](https://docs-llm.a2v10.com/xaml/collection-view.md) (.NET Core and the Tabbed layout only) |
 | `Size` | ControlSize | `Default`/`Normal` or `Large` |
 | `GroupBy` | String | Property name to group list items by |
 | `Highlight` | Boolean | Visual emphasis when a value is selected (useful in filters) |
@@ -96,4 +96,5 @@ See [Base Classes](https://docs-llm.a2v10.com/xaml/base-classes.md) for `Label`,
 - When you need only the `Id` to be stored, use nested `ComboBoxItem` elements with explicit `Value="{Bind Id}"` and `Content="{Bind Name}"`.
 - `Style="Hyperlink"` renders the combobox as a hyperlink-style element — suitable for in-line or compact UI areas.
 - `Highlight="True"` is commonly used in filter rows to make it obvious when a filter is active.
+- `Style="Chip"` — the "all" option is a `ComboBoxItem` with `Value=""`, not `null`.
 - Unlike `Selector`, `ComboBox` does not support server-side search; the entire list is loaded at once.

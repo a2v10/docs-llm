@@ -96,6 +96,6 @@ See [Base Classes](https://docs-llm.a2v10.com/xaml/base-classes.md) for properti
 
 - `Style` can be data-bound, but the binding value must be a lowercase string (e.g., `"primary"`, not `"Primary"`).
 - When `DropDown` is set, the button renders with a split caret that opens the menu independently.
-- `Icon` values are defined in the `Icon` enum in `A2v10.ViewEngine.Xaml` — over 300 named icons are available.
+- `Icon` values are defined in the `Icon` enum in `A2v10.Xaml` — over 300 named icons are available.
 - `Disabled` is inherited from `Control` and accepts `Bind` for dynamic disabling.
 - To conditionally hide a button entirely, use `If="{Bind condition}"` rather than `Disabled`.

@@ -8,6 +8,7 @@
 - [Text Elements](https://docs-llm.a2v10.com/xaml/text.md): Inlines that compose text — Text, Paragraph, Span, Bold, Italic, Hyperlink, Popover, Badge, TagLabel, SpanIcon, SpanSum, StaticImage, Html, Break, Line, and the TextColor values
 - [Switch, Case and Else](https://docs-llm.a2v10.com/xaml/switch.md): Renders one of several blocks depending on a bound value
 - [Slot](https://docs-llm.a2v10.com/xaml/slot.md): Data context for nested elements — Scope, Fallback shown while the context is empty
+- [CollectionView](https://docs-llm.a2v10.com/xaml/collection-view.md): Sorting, filtering and paging of a collection — RunAt Client/Server/ServerUrl, Parent.ItemsSource/Filter/Pager, FilterItem with Persistent, FilterDelegate, Chip filter buttons
 
 ## Controls
 
@@ -18,15 +19,18 @@
 - [DataGridColumn](https://docs-llm.a2v10.com/xaml/controls/datagrid.md): Column definition — Content, Header, Width, Align, Editable, Command, Role presets, CheckAll, Done
 - [Table](https://docs-llm.a2v10.com/xaml/controls/table.md): Markup table — TableRow/TableCell/TableColumn, merging, row marking, grid lines
 - [List](https://docs-llm.a2v10.com/xaml/controls/list.md): Selectable list of items — ListItem, ListStyle, marking, AutoSelect, EmptyPanel
-- [ComboBox](https://docs-llm.a2v10.com/xaml/controls/combobox.md): Dropdown list — static items, bound list, DisplayProperty, ComboBoxItem
+- [CardList and CardColumn](https://docs-llm.a2v10.com/xaml/controls/cardlist.md): Expandable cards with zones aligned across all cards (.NET Core, Tabbed layout) — Width/MinWidth, Details, Mark, EmptyPanel
+- [Steps](https://docs-llm.a2v10.com/xaml/controls/steps.md): Line of stages, horizontal or vertical (.NET Core, Tabbed layout) — current stage by $id, $done/$current/$pending
+- [ComboBox](https://docs-llm.a2v10.com/xaml/controls/combobox.md): Dropdown list — static items, bound list, DisplayProperty, ComboBoxItem, Chip filter style
 - [ColorPicker](https://docs-llm.a2v10.com/xaml/controls/colorpicker.md): Choice of a colour name from coloured labels — Value, Text, Compact, the colour names
 - [ColorComboBox](https://docs-llm.a2v10.com/xaml/controls/colorpicker.md): Dropdown list of a model array shown as coloured labels — ItemsSource, ColorComboBoxItem Content/Value/Color
-- [Selector](https://docs-llm.a2v10.com/xaml/controls/selector.md): Search/lookup control — Delegate, SetDelegate, ItemsPanel, NewPane, server-side search
+- [Selector](https://docs-llm.a2v10.com/xaml/controls/selector.md): Search/lookup control — Delegate, SetDelegate, ItemsPanel, NewPane, server-side search, UseAll, Chip filter style
 - [SelectorSimple](https://docs-llm.a2v10.com/xaml/controls/selectorsimple.md): Shorthand selector configured by a single Url — fetch, browse dialog and DisplayProperty by convention
 - [CheckBox](https://docs-llm.a2v10.com/xaml/controls/checkbox.md): Boolean checkbox bound to model value
 - [DatePicker](https://docs-llm.a2v10.com/xaml/controls/datepicker.md): Date selector with calendar popup — View (Day/Month), Placement
-- [PeriodPicker](https://docs-llm.a2v10.com/xaml/controls/periodpicker.md): Period selector bound to a TPeriod — Display, Placement, ShowAllData, Hyperlink style
+- [PeriodPicker](https://docs-llm.a2v10.com/xaml/controls/periodpicker.md): Period selector bound to a TPeriod — Display, Placement, ShowAllData, Hyperlink and Chip styles
 - [Radio](https://docs-llm.a2v10.com/xaml/controls/radio.md): Radio button — CheckedValue, a set bound to one value, CheckBox style
+- [RadioGroup and RadioItem](https://docs-llm.a2v10.com/xaml/controls/radiogroup.md): Strip of segments choosing one scalar value (.NET Core, Tabbed layout) — filter value, view switch, Icon/Tip/Badge, options from ItemsSource
 - [MenuItem](https://docs-llm.a2v10.com/xaml/controls/menuitem.md): Menu entry — Content, Icon, Command, attached Separator
 - [Pager](https://docs-llm.a2v10.com/xaml/controls/pager.md): Page navigation driven by CollectionView — Source, TemplateText macros, PagerStyle
 - [Static](https://docs-llm.a2v10.com/xaml/controls/static.md): Read-only display field styled like a disabled TextBox

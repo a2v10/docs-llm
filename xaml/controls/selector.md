@@ -39,7 +39,7 @@ When the lookup endpoint follows the standard layout — a `browse` dialog plus 
 | `TextValue` | Object | **Bind only.** Pass typed text (not selected object) to the model. |
 | `Align` | TextAlign | Text alignment: `Left`, `Right`, `Center` |
 | `Placeholder` | String | Hint text shown when field is empty. |
-| `Style` | SelectorStyle | `Default`, `ComboBox` (dropdown style), or `Hyperlink` |
+| `Style` | SelectorStyle | `Default`, `ComboBox` (dropdown style), `Hyperlink`, or `Chip` |
 | `Size` | ControlSize | `Default`/`Normal` or `Large` |
 | `PanelPlacement` | DropDownPlacement | Dropdown direction: `BottomLeft`, `BottomRight`, `TopLeft`, `TopRight` |
 | `ListSize` | Size | Dropdown panel dimensions |
@@ -69,6 +69,7 @@ See [Base Classes](https://docs-llm.a2v10.com/xaml/base-classes.md) for `Label`,
 | `Default` | Standard input with dropdown |
 | `ComboBox` | Dropdown-button style |
 | `Hyperlink` | Link-styled, no border |
+| `Chip` | A filter button of a [CollectionView](https://docs-llm.a2v10.com/xaml/collection-view.md). .NET Core and the Tabbed layout only. No search by typed text; `UseAll` turns on by itself — "all" is the first row of the list, there is no clear button |
 
 ## Delegate Format
 
@@ -141,4 +142,5 @@ function onItemSet(this: IRoot, item: any): void
 - `FetchData` passes additional model data to the delegate — useful for context-dependent searches (e.g., filter by document type).
 - `ItemsPanel` with a `DataGrid` lets you display multiple columns in the dropdown — useful for product lookups showing code, name, and price.
 - `UseAll` is for filter selectors where an empty selection means "all" — it changes the internal null semantics.
+- .NET Core only: with `UseAll` in the `ComboBox`, `Hyperlink` and `Chip` styles, "all" is the first row of the list, and the text of the empty value is `Placeholder`, or "all" without it.
 - `Style="ComboBox"` makes the selector look like a regular combobox but retains search functionality.

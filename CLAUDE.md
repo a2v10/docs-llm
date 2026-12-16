@@ -46,15 +46,18 @@ xaml/
   text.md             ← DONE (all 15 inlines in one file + TextColor values)
   switch.md           ← DONE (Switch/Case/Else — one block of several by a bound value)
   slot.md             ← DONE (Slot — data context + Fallback)
-  controls/           ← DONE (blobimage, button, checkbox, colorpicker, combobox, datagrid,
-                              datepicker, fileimage, graphics, image, list, menuitem,
-                              pager, pdfreportviewer, periodpicker, radio, selector,
-                              selectorsimple, static, table, texteditor, textbox,
-                              toolbaraligner, uploadfile)
+  collection-view.md  ← DONE (CollectionView + FilterDescription/FilterItem + SortDescription,
+                              filter delegate, Chip filter buttons; source help 2026-12-16)
+  controls/           ← DONE (blobimage, button, cardlist, checkbox, colorpicker, combobox,
+                              datagrid, datepicker, fileimage, graphics, image, list,
+                              menuitem, pager, pdfreportviewer, periodpicker, radio,
+                              radiogroup, selector, selectorsimple, static, steps, table,
+                              texteditor, textbox, toolbaraligner, uploadfile)
                          ListItem lives in list.md; TableRow/TableCell/TableColumn
                          in table.md; SearchBox in textbox.md; ColorComboBox +
                          ColorComboBoxItem in colorpicker.md; BlobPreview in
-                         blobimage.md; TextView in texteditor.md.
+                         blobimage.md; TextView in texteditor.md; CardColumn in
+                         cardlist.md; RadioItem in radiogroup.md.
                          image.md and fileimage.md are DEPRECATED
   layouts/            ← DONE (block, commandbar, dialog, dropdownmenu, fieldset, grid,
                               group, page, panel, partial, popup, repeater, sheet,
@@ -160,24 +163,24 @@ Deprecated: `sql/blob.md`, `xaml/controls/image.md`, `xaml/controls/fileimage.md
 Kept, not deprecated: `parse`/`clr` in `files`, `UploadFile`, `$upload`, the `File` command of
 BindCmd, `varbinary` images in `report/` (platform files cannot be printed yet).
 
-Measured state as of 2026-10-16 — help pages versus ours. Pages: `.html` files in the folder,
+Measured state as of 2026-12-16 — help pages versus ours. Pages: `.html` files in the folder,
 subfolders included, `index.html` excluded. Ours: our `.md` files drawn from that folder.
 
 | Help folder | Pages | Ours | Where ours live |
 |-------------|-------|------|-----------------|
-| `xaml/controls/` | 56 | 24 | `xaml/controls/` |
+| `xaml/controls/` | 61 | 27 | `xaml/controls/` |
 | `xaml/containers/` | 33 | 17 | `xaml/layouts/` (all but `sheet.md`) |
 | `xaml/abstract/` | 11 | 1 | `xaml/base-classes.md` (folded) |
 | `xaml/text/` | 15 | 1 | `xaml/text.md` (folded) |
 | `xaml/sheet/` | 11 | 1 | `xaml/layouts/sheet.md` (folded) |
 | `xaml/bind/` | 7 | 1 | `xaml/bind.md` (folded) |
 | `xaml/overview/` | 1 | 1 | `xaml/overview.md` |
-| `xaml/components/` | 10 | 3 | `xaml/switch.md` (Switch/Case/Else), `xaml/slot.md`, `xaml/bind.md` (Confirm, folded) |
+| `xaml/components/` | 10 | 4 | `xaml/switch.md` (Switch/Case/Else), `xaml/slot.md`, `xaml/bind.md` (Confirm, folded), `xaml/collection-view.md` (CollectionView/FilterDescription/SortDescription, folded) |
 | `report/` | 27 | 7 | `report/` (folded) |
 | `xaml/enums/` | 22 | 0 | — |
 | `xaml/simple/` | 12 | 0 | — |
 | `xaml/diagram/` | 3 | 0 | — |
-| `meta/` | 20 | 11 | `meta/` (folded; `llm.html` skipped) |
+| `meta/` | 19 | 11 | `meta/` (folded; `llm.html` skipped) |
 
 Folding several help pages into one doc is the norm here, not an exception.
 
@@ -196,6 +199,8 @@ Ordered by leverage. Cross-references must be full absolute URLs (see CONVENTION
 2. **Controls** — triaged by the project owner on 2026-09-12.
    - Done: `List` + `ListItem`, `Pager`, `PeriodPicker`, `Radio`, `MenuItem`, the `Table` family
      (`Table`, `TableRow`, `TableCell`, `TableColumn`), `TabButton` (in `tabbar.md`).
+   - Added with build 8680 (2026-12-16): `CardList` + `CardColumn`, `Steps`,
+     `RadioGroup` + `RadioItem`, `Style="Chip"` in `ComboBox`/`Selector`/`PeriodPicker`.
    - Deferred, not now: `TreeView` + `TreeViewItem`, `TreeGrid` + `TreeGridColumn`, `TimePicker`,
      `PropertyGrid` + `PropertyGridItem`, `Alert`, `MultiSelect`, `EmptyPanel`, `Separator`,
      `GridDivider`, `Header`, `Label`, `Code`, `HtmlElement` + `HtmlAttribute`.

@@ -6,7 +6,7 @@
 
 A2v10 views are written in a custom XAML dialect — XML files with `.xaml` extension. Each file defines either a **Page** (standalone route with a URL) or a **Dialog** (modal opened by a command). The platform parses XAML server-side and renders it into an HTML/Vue.js component tree; developers never write Vue templates by hand.
 
-A XAML file always has a single root element — either `<Page>` or `<Dialog>`. All other elements are nested inside it. Elements map directly to C# classes in `A2v10.ViewEngine.Xaml`, and every XML attribute corresponds to a class property.
+A XAML file always has a single root element — either `<Page>` or `<Dialog>`. All other elements are nested inside it. Elements map directly to C# classes of the `A2v10.Xaml` namespace, and every XML attribute corresponds to a class property.
 
 Property values are either **literal strings** (e.g., `Label="Name"`) or **markup extensions** enclosed in curly braces (e.g., `Value="{Bind Document.Name}"`). The two built-in markup extensions are `Bind` (data binding) and `BindCmd` (command binding).
 
@@ -17,7 +17,7 @@ XAML views are model-aware: they bind to the data model loaded by `model.json`. 
 ```xml
 <!-- Page root -->
 <Page
-    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
     Title="My Page">
   <Page.Toolbar>
     <Toolbar>
@@ -34,7 +34,7 @@ XAML views are model-aware: they bind to the data model loaded by `model.json`. 
 ```xml
 <!-- Dialog root -->
 <Dialog
-    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.ViewEngine.Xaml"
+    xmlns="clr-namespace:A2v10.Xaml;assembly=A2v10.Xaml"
     Title="Edit Item" Size="Medium">
   <Grid Columns="1*">
     <TextBox Label="Name" Value="{Bind Element.Name}" Required="True" />
